@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: htmlapp-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: htmlapp
+  template:
+    metadata:
+      labels:
+        app: htmlapp
+    spec:
+      containers:
+      - name: htmlapp-container
+        image: htmlapp-container:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+
+
